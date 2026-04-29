@@ -5,7 +5,7 @@
 Prerequisites: [Bun](https://bun.sh) 1.3+, [Cortex Code CLI](https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code-cli)
 
 ```bash
-git clone https://github.com/ahuck/cortex-code-action
+git clone https://github.com/anthu/cortex-code-action
 cd cortex-code-action
 bun install
 ```

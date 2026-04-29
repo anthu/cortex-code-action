@@ -34,7 +34,7 @@ Triggered manually or via workflow dispatch when `mode: fix` is set **and** `per
 ## Trigger phrase customization
 
 ```yaml
-- uses: ahuck/cortex-code-action@v0.1.0
+- uses: anthu/cortex-code-action@v0.1.0
   with:
     trigger_phrase: "@review-bot"
     # ...

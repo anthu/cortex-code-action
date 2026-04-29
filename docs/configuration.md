@@ -50,7 +50,7 @@ Add the following to your repository secrets (`Settings > Secrets and variables 
 Use the `prompt` input to add project-specific instructions:
 
 ```yaml
-- uses: ahuck/cortex-code-action@v0.1.0
+- uses: anthu/cortex-code-action@v0.1.0
   with:
     # ...connection params...
     prompt: |

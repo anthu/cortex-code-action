@@ -36,7 +36,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: ahuck/cortex-code-action@v0.1.0
+      - uses: anthu/cortex-code-action@v0.1.0
         with:
           snowflake_private_key: ${{ secrets.SNOWFLAKE_PRIVATE_KEY }}
           snowflake_account: ${{ secrets.SNOWFLAKE_ACCOUNT }}

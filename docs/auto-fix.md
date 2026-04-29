@@ -5,7 +5,7 @@ Auto-fix allows Cortex Code to directly commit fixes to the PR branch.
 ## Enable auto-fix
 
 ```yaml
-- uses: ahuck/cortex-code-action@v0.1.0
+- uses: anthu/cortex-code-action@v0.1.0
   with:
     mode: "fix"
     permissions: "read-write"
