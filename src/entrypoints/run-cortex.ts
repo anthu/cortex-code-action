@@ -18,6 +18,7 @@ import {
 } from "../prompt/system-prompts.js";
 import { ProgressTracker } from "../github/progress-tracker.js";
 import { upsertComment } from "../github/post-comment.js";
+import { buildCombinedPrompt } from "../utils/load-prompt-files.js";
 import { sanitizeOutput } from "../utils/sanitize-output.js";
 import {
   hasUncommittedChanges,
@@ -33,7 +34,9 @@ function getInput(name: string, defaultValue = ""): string {
 
 async function run(): Promise<void> {
   const triggerPhrase = getInput("trigger_phrase", "@cortex");
-  const customPrompt = getInput("prompt");
+  const promptFileInput = getInput("prompt_file");
+  const inlinePrompt = getInput("prompt");
+  const customPrompt = buildCombinedPrompt(promptFileInput, inlinePrompt);
   const maxTurnsRaw = parseInt(getInput("max_turns", "5"), 10);
   const maxTurns = Math.min(isNaN(maxTurnsRaw) ? 5 : maxTurnsRaw, MAX_TURNS_CAP);
   const modeInput = getInput("mode", "auto");

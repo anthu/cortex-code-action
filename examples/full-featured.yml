@@ -35,10 +35,11 @@ jobs:
           # Allow up to 10 turns for complex reviews
           max_turns: "10"
 
-          # Project-specific review instructions
-          prompt: |
-            This is a data engineering project. Please:
-            - Check that dbt models have at least one test
-            - Flag SQL without WHERE clause limits on large tables
-            - Ensure Streamlit apps use st.cache_data for data loading
-            - Verify that no credentials appear in code comments
+          # Instruction files (read in order, then inline prompt is appended)
+          # Paths relative to the repository root
+          prompt_file: |
+            .github/instructions/base.md
+            .github/instructions/dbt-rules.md
+
+          # Per-workflow inline additions (appended after prompt_file content)
+          prompt: "Also flag any hardcoded environment names introduced in this PR."

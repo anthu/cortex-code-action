@@ -54,7 +54,17 @@ on:
       - "dbt_project.yml"
 ```
 
-## Custom review scope with prompt
+## Custom review scope
+
+Use `prompt_file` for stable, shared instructions committed to the repo:
+
+```yaml
+prompt_file: |
+  .github/instructions/base.md
+  .github/instructions/dbt-rules.md
+```
+
+Use `prompt` for per-workflow inline instructions:
 
 ```yaml
 prompt: |
@@ -63,6 +73,8 @@ prompt: |
   2. All models should have a primary key test
   3. No raw table references -- use source() or ref()
 ```
+
+When both are set, files are read first, inline `prompt` is appended. See [configuration.md](configuration.md#custom-instructions) for the full layering order.
 
 ## Progress tracking
 

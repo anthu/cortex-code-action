@@ -12,7 +12,8 @@
 | `snowflake_database` | No | `""` | Optional default database |
 | `snowflake_schema` | No | `""` | Optional default schema |
 | `trigger_phrase` | No | `@cortex` | Phrase that triggers mention mode in PR comments |
-| `prompt` | No | `""` | Custom review instructions appended to the system prompt |
+| `prompt_file` | No | `""` | Path(s) to instruction files, one per line. Paths are relative to repo root. Files are concatenated in order. See [Custom instructions](#custom-instructions). |
+| `prompt` | No | `""` | Inline instructions appended after any `prompt_file` content |
 | `max_turns` | No | `5` | Max agentic turns (hard-capped at 15 regardless of this value) |
 | `mode` | No | `auto` | `auto`, `review`, `mention`, or `fix` |
 | `permissions` | No | `read-only` | `read-only` or `read-write` (enables auto-fix commits) |
@@ -47,7 +48,28 @@ Add the following to your repository secrets (`Settings > Secrets and variables 
 
 ## Custom instructions
 
-Use the `prompt` input to add project-specific instructions:
+Instructions are built in this order (each layer appended to the previous):
+
+1. `AGENTS.md` in your repo root (read automatically by Cortex Code)
+2. Files listed in `prompt_file` (concatenated in order)
+3. Inline `prompt` input
+
+This lets you separate stable team/project standards from per-workflow overrides.
+
+### Using `prompt_file`
+
+```yaml
+- uses: anthu/cortex-code-action@v0.1.0
+  with:
+    # ...connection params...
+    prompt_file: |
+      .github/instructions/base.md
+      .github/instructions/dbt-rules.md
+```
+
+Each line is a path relative to the repository root. Files are read and concatenated in order. A warning is logged for any file that doesn't exist (but the action continues).
+
+### Using `prompt` (inline)
 
 ```yaml
 - uses: anthu/cortex-code-action@v0.1.0
@@ -56,9 +78,20 @@ Use the `prompt` input to add project-specific instructions:
     prompt: |
       This is a dbt project. Check that all models have at least one test.
       Flag any SQL without a WHERE clause limit on large tables.
-      Ensure Streamlit apps use st.cache_data for all data-loading functions.
+```
+
+### Combining both
+
+When both are set, `prompt_file` content comes first, `prompt` is appended:
+
+```yaml
+- uses: anthu/cortex-code-action@v0.1.0
+  with:
+    # ...connection params...
+    prompt_file: .github/instructions/team-standards.md
+    prompt: "Also check for any hardcoded environment names in this PR."
 ```
 
 ## AGENTS.md support
 
-If your repository contains an `AGENTS.md` file, Cortex Code automatically reads it as project-level instructions. This is equivalent to the `prompt` input but can be committed to the repo.
+If your repository contains an `AGENTS.md` file, Cortex Code automatically reads it as project-level instructions. This is the best place for permanent, repo-wide review guidelines that also apply when using Cortex Code locally.

@@ -35,8 +35,17 @@ inputs:
     description: "Phrase that triggers the action in comments"
     required: false
     default: "@cortex"
+  prompt_file:
+    description: |
+      Path(s) to instruction files, one per line. Files are read in order and
+      concatenated. Paths are relative to the repository root.
+      Example (multiline):
+        .github/instructions/base.md
+        .github/instructions/dbt-rules.md
+    required: false
+    default: ""
   prompt:
-    description: "Custom review instructions appended to the system prompt"
+    description: "Additional instructions appended after prompt_file content (if any)"
     required: false
     default: ""
   max_turns:
@@ -121,6 +130,7 @@ runs:
       working-directory: ${{ github.action_path }}
       env:
         INPUT_TRIGGER_PHRASE: ${{ inputs.trigger_phrase }}
+        INPUT_PROMPT_FILE: ${{ inputs.prompt_file }}
         INPUT_PROMPT: ${{ inputs.prompt }}
         INPUT_MAX_TURNS: ${{ inputs.max_turns }}
         INPUT_MODE: ${{ inputs.mode }}
