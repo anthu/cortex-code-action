@@ -1,0 +1,44 @@
+name: Cortex Code Full-Featured
+on:
+  pull_request:
+    types: [opened, synchronize, ready_for_review]
+  issue_comment:
+    types: [created]
+
+jobs:
+  cortex-review:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # read-write mode needs write for auto-fix commits
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: ahuck/cortex-code-action@v0.1.0
+        with:
+          snowflake_private_key: ${{ secrets.SNOWFLAKE_PRIVATE_KEY }}
+          snowflake_account: ${{ secrets.SNOWFLAKE_ACCOUNT }}
+          snowflake_user: ${{ secrets.SNOWFLAKE_USER }}
+          snowflake_role: "CODE_REVIEWER"
+
+          # Trigger phrase for @mention mode
+          trigger_phrase: "@cortex"
+
+          # Auto-fix enabled: agent can commit fixes to the PR branch
+          permissions: "read-write"
+
+          # Progress comment updates in real-time
+          track_progress: "true"
+
+          # Allow up to 10 turns for complex reviews
+          max_turns: "10"
+
+          # Project-specific review instructions
+          prompt: |
+            This is a data engineering project. Please:
+            - Check that dbt models have at least one test
+            - Flag SQL without WHERE clause limits on large tables
+            - Ensure Streamlit apps use st.cache_data for data loading
+            - Verify that no credentials appear in code comments

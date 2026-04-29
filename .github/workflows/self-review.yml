@@ -1,0 +1,27 @@
+name: Self-Review
+on:
+  pull_request:
+    types: [opened, synchronize]
+
+jobs:
+  self-review:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: ./   # Use the action from this very repo (dogfood)
+        with:
+          snowflake_private_key: ${{ secrets.SNOWFLAKE_PRIVATE_KEY }}
+          snowflake_account: ${{ secrets.SNOWFLAKE_ACCOUNT }}
+          snowflake_user: ${{ secrets.SNOWFLAKE_USER }}
+          snowflake_role: "CODE_REVIEWER"
+          prompt: |
+            This is the cortex-code-action repository itself.
+            Pay special attention to:
+            - The security gate in src/security/can-use-tool.ts
+            - Any changes to blocked-tools.ts or blocked-paths.ts
+            - Missing test coverage for new blocklist entries
