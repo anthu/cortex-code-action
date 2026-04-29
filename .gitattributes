@@ -1,0 +1,8 @@
+# Byte-Order Mark and line endings
+* text=auto eol=lf
+
+# Bun lockfile is binary
+bun.lock binary
+
+# Shell scripts always LF
+*.sh text eol=lf
