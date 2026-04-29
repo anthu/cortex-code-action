@@ -1,0 +1,7 @@
+[install]
+# Use exact versions from lockfile
+frozen-lockfile = true
+
+[test]
+# Use Bun's built-in test runner
+preload = []
